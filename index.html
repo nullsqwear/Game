@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Jump</title>
+<style>
+  body { margin: 0; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #0f0f1f; color: #0ff; text-align: center; }
+  #button { padding: 30px 60px; font-size: 24px; background: #0ff; color: #000; border: none; border-radius: 12px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div>
+  <h1>Neon Jump</h1>
+  <p>Очки: <span id="score">0</span></p>
+  <button id="button">Tap me!</button>
+</div>
+<script>
+  let score = 0;
+  const scoreEl = document.getElementById('score');
+  const btn = document.getElementById('button');
+  btn.addEventListener('click', () => {
+    score++;
+    scoreEl.textContent = score;
+    if (window.TelegramGameProxy) TelegramGameProxy.setScore(score);
+  });
+</script>
+</body>
+</html>
